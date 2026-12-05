@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>softlight – banners & digital art cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dcd8cf;--panel:#e8e5de;--ink:#3b3a30;--mute:#767467;--sage:#8e9a80;--sage-d:#6d7a62;--line:#c9c5ba;--cream:#f3f0e8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#22241e;--panel:#2c2f27;--ink:#ece8dd;--mute:#a4a293;--sage:#8e9a80;--sage-d:#a7b398;--line:#3d4036;--cream:#f3f0e8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#22241e;--panel:#2c2f27;--ink:#ece8dd;--mute:#a4a293;--sage:#8e9a80;--sage-d:#a7b398;--line:#3d4036;--cream:#f3f0e8;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Raleway,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:1.05}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sage-d);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.hero{position:relative;margin:14px auto 0;max-width:1180px;padding:0 14px}
+.photo{position:relative;height:min(76vh,600px);border-radius:26px;overflow:hidden}
+.photo>svg{position:absolute;inset:0;width:100%;height:100%}
+.pill{position:absolute;z-index:3;top:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:22px;padding:9px 12px 9px 24px;border-radius:999px;background:rgba(243,240,232,.38);backdrop-filter:blur(12px);color:var(--cream);font-size:14px;font-weight:500;white-space:nowrap}
+.pill a{text-decoration:none}
+.pill button{border:0;background:var(--cream);color:var(--ink);border-radius:999px;padding:6px 16px;font-weight:600;font-size:14px}
+.mark{position:absolute;z-index:2;left:0;right:0;bottom:-.19em;text-align:center;font:400 clamp(110px,26vw,330px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:-.04em;color:var(--bg);pointer-events:none;user-select:none}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:70px 0 40px}
+.intro h2{font-size:clamp(34px,5vw,56px);max-width:12ch}
+.intro p{color:var(--mute);max-width:42ch;margin:18px 0 26px}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--sage);color:var(--cream);padding:11px 28px;font-weight:600;text-decoration:none;font-size:14.5px}
+.btn:hover{background:var(--sage-d)}
+.btn.line{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.frame{position:relative;border-radius:22px;overflow:hidden;background:var(--panel)}
+.frame svg,.tile svg{display:block;width:100%;height:auto}
+.float{position:absolute;right:8%;top:-4%;width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d6b48d,#8a5a3a 70%);box-shadow:0 20px 30px -10px rgba(0,0,0,.35)}
+.pair{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:center;margin:40px 0 70px}
+.pair .tile{border-radius:20px;overflow:hidden;background:var(--panel)}
+.pair div.t{padding:0 0 0 18px}
+.pair h2{font-size:clamp(32px,4.5vw,50px);margin-bottom:14px}
+.pair p{color:var(--mute);margin:0 0 20px;max-width:30ch}
+.shop{position:relative}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:26px}
+.bar h2{font-size:clamp(34px,5vw,56px);margin-right:auto}
+.chip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:6px 18px;font-weight:500;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:12px}
+.card .tile{border-radius:20px;overflow:hidden;background:var(--panel)}
+.card h3{font-size:25px}
+.card small{color:var(--mute);font-size:13.5px;display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font:500 24px "Cormorant Garamond",serif}
+.add{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:6px 18px;font-weight:600;font-size:13.5px}
+.add:hover{background:var(--ink);color:var(--bg)}
+.big{position:relative;margin:90px 0 0;padding:0 0 70px;overflow:visible}
+.big .new{position:absolute;left:0;right:0;top:-.2em;text-align:center;font:400 clamp(150px,34vw,420px)/1 "Cormorant Garamond",serif;color:var(--sage);opacity:.75;pointer-events:none;user-select:none;letter-spacing:-.05em}
+.big .in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;padding-top:clamp(120px,24vw,300px)}
+.big h2{font-size:clamp(32px,4.6vw,52px)}
+.big p{color:var(--mute);max-width:40ch;margin:14px 0 22px}
+footer{background:var(--panel);padding:36px 0 44px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer b{font:500 28px "Cormorant Garamond",serif;color:var(--ink)}
+.scrim{position:fixed;inset:0;background:rgba(30,30,22,.5);display:none;z-index:20}.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:21;padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column}
+.drawer.on{display:flex;animation:in .25s ease-out}
+@keyframes in{from{transform:translateX(30px);opacity:0}}
+.drawer h2{font-size:36px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.drawer h2 button{font:600 13.5px Raleway;border:1.5px solid var(--ink);background:none;border-radius:999px;padding:6px 16px}
+.items{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.item{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;background:var(--panel);border-radius:16px;padding:10px}
+.item svg{width:60px;height:auto;border-radius:10px;display:block}
+.item button{border:0;background:none;color:var(--mute);text-decoration:underline;padding:0;font-size:13.5px}
+.total{display:flex;justify-content:space-between;font:500 30px "Cormorant Garamond",serif;margin:16px 0}
+.empty{color:var(--mute);text-align:center;margin-top:40px}
+.pay{display:flex;flex-direction:column;gap:10px}.pay .btn{text-align:center}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 22px;border-radius:999px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;font-size:14px}.toast.on{opacity:1}
+@media(max-width:820px){.intro,.big .in{grid-template-columns:1fr}.pair{grid-template-columns:1fr 1fr}.pair div.t{grid-column:1/-1;order:-1;padding:0}.pill{gap:14px;padding-left:16px}.pill .l{display:none}.photo{height:min(66vh,480px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<div class="photo">
+<div id="heroart" style="position:absolute;inset:0"></div>
+<nav class="pill" aria-label="Main"><a href="#shop">Shop</a><a class="l" href="#about">About</a><a class="l" href="#bundle">Bundle</a><button id="open" aria-label="Open cart">Cart (<span id="count">0</span>)</button></nav>
+<div class="mark" aria-hidden="true">softlight</div>
+</div>
+</header>
+
+<main class="wrap">
+<section class="intro" id="about">
+<div>
+<h2>A calmer way to decorate your screens</h2>
+<p>Banners, greeting cards and wallpapers painted in quiet, earthy tones. Pay once, download instantly, use them wherever you like.</p>
+<a class="btn" href="#shop">Browse the shop</a>
+</div>
+<div class="frame" id="feat"><span class="float"></span></div>
+</section>
+
+<section class="pair">
+<div class="tile" id="p1"></div>
+<div class="tile" id="p2"></div>
+<div class="t"><h2>Pure art, made by hand</h2><p>Every piece starts as a sketch and ends as a high-resolution file, ready for print or pixels.</p><a class="btn line" href="#shop">See what’s new</a></div>
+</section>
+
+<section class="shop" id="shop">
+<div class="bar"><h2>The shop</h2><span id="chips"></span></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="big" id="bundle">
+<div class="new" aria-hidden="true">new</div>
+<div class="in">
+<div><h2>The all-in-one art bundle</h2><p>Every banner, card and wallpaper in the studio, in one download. The easiest way to refresh your whole look.</p><button class="btn" data-id="s1">Add the bundle</button></div>
+<div class="frame" id="bun"></div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><b>softlight</b><span>© 2026 softlight studio</span><a href="#" id="mail">Write to the studio</a></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart"><h2>Your cart <button id="close">Close</button></h2><div class="items" id="items"></div><div id="foot"></div></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== SET UP YOUR SHOP: edit this block ===== */
+const SHOP_EMAIL = "hello@example.com"; // orders without a payment link are emailed here
+const CURRENCY = "$";
+// "link" = your Stripe Payment Link, Gumroad, Ko-fi or Etsy URL for that product. Leave "" to take orders by email.
+const PRODUCTS = [
+ {id:"b1",cat:"Banners",name:"Clay Horizon Banner",desc:"1500×500 · social header",price:9,link:"",c:["#c9a58a","#ecd9c3","#7d5a45"],t:"hills"},
+ {id:"b2",cat:"Banners",name:"Fern Stream Pack",desc:"Panels, offline screen and header",price:18,link:"",c:["#8e9a80","#d9dfc9","#4a5640"],t:"wave"},
+ {id:"b3",cat:"Banners",name:"Dune Header",desc:"1500×500 · soft and sandy",price:9,link:"",c:["#d8c3a0","#f2e8d5","#a07d52"],t:"sun"},
+ {id:"c1",cat:"Art cards",name:"Moonlit Thank-You",desc:"5×7 in · print-ready PDF",price:5,link:"",c:["#4a5640","#8e9a80","#ece3cf"],t:"moon"},
+ {id:"c2",cat:"Art cards",name:"Blush Birthday Card",desc:"5×7 in · folds to A5",price:5,link:"",c:["#d9b8ae","#f4e6df","#9a6a5e"],t:"arch"},
+ {id:"c3",cat:"Art cards",name:"Tide Pool Postcards",desc:"6 postcards · 4×6 in",price:12,link:"",c:["#a9bcb3","#e4ebe4","#5d766b"],t:"wave"},
+ {id:"w1",cat:"Wallpapers",name:"Oat Phone Wallpaper",desc:"1290×2796 · 3 colorways",price:4,link:"",c:["#e0d2b8","#f5eddc","#9a8560"],t:"arch"},
+ {id:"w2",cat:"Wallpapers",name:"Night Moss Desktop",desc:"5120×2880 · ultra wide",price:6,link:"",c:["#2f352a","#5d6a52","#c9b48f"],t:"moon"},
+ {id:"s1",cat:"Bundles",name:"The Whole Studio Bundle",desc:"Every banner, card and wallpaper",price:39,link:"",c:["#8e9a80","#d9b8ae","#e0d2b8"],t:"arch"}
+];
+/* ============================================ */
+
+const $=s=>document.querySelector(s);
+const money=n=>CURRENCY+n.toFixed(2).replace(/\.00$/,"");
+function art(p,w=320,h=400){
+ const [a,b,c]=p.c,g="g"+p.id+w+h;let s="";
+ if(p.t=="sun")s=`<circle cx="${w*.62}" cy="${h*.4}" r="${h*.2}" fill="${b}"/><path d="M0 ${h*.78} Q ${w*.5} ${h*.58} ${w} ${h*.78} V${h} H0Z" fill="${c}" fill-opacity=".6"/>`;
+ if(p.t=="moon")s=`<circle cx="${w*.66}" cy="${h*.34}" r="${h*.17}" fill="${c}"/><circle cx="${w*.72}" cy="${h*.3}" r="${h*.15}" fill="${a}"/><path d="M0 ${h*.85} Q ${w*.5} ${h*.65} ${w} ${h*.85} V${h} H0Z" fill="${b}" fill-opacity=".5"/>`;
+ if(p.t=="wave")s=[0,1,2].map(i=>`<path d="M0 ${h*(.5+i*.15)} Q ${w*.25} ${h*(.36+i*.15)} ${w*.5} ${h*(.5+i*.15)} T ${w} ${h*(.46+i*.15)} V${h} H0Z" fill="${i?c:b}" fill-opacity="${.3+i*.25}"/>`).join("");
+ if(p.t=="hills")s=`<circle cx="${w*.3}" cy="${h*.32}" r="${h*.12}" fill="${b}"/><path d="M0 ${h*.72} Q ${w*.3} ${h*.45} ${w*.6} ${h*.7} T ${w} ${h*.62} V${h} H0Z" fill="${c}" fill-opacity=".5"/><path d="M0 ${h*.9} Q ${w*.4} ${h*.65} ${w} ${h*.86} V${h} H0Z" fill="${c}"/>`;
+ if(p.t=="arch")s=`<path d="M${w*.25} ${h*.85} V${h*.4} A${w*.25} ${w*.25} 0 0 1 ${w*.75} ${h*.4} V${h*.85}Z" fill="${b}" fill-opacity=".8"/><path d="M${w*.36} ${h*.85} V${h*.46} A${w*.14} ${w*.14} 0 0 1 ${w*.64} ${h*.46} V${h*.85}Z" fill="${c}" fill-opacity=".55"/>`;
+ return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${p.name}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${g})"/>${s}</svg>`;
+}
+const P=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
+$("#heroart").innerHTML=art({id:"hero",name:"",c:["#b9a089","#e6d6c0","#6f5a48"],t:"hills"},1200,700).replace("<svg ",'<svg style="width:100%;height:100%" ');
+$("#feat").insertAdjacentHTML("afterbegin",art(P.b1,600,520));
+$("#p1").innerHTML=art(P.c1,320,400);$("#p2").innerHTML=art(P.c2,320,400);
+$("#bun").innerHTML=art(P.s1,600,460);
+
+let cat="All",cart=[];
+try{cart=JSON.parse(localStorage.getItem("cart")||"[]").filter(id=>P[id])}catch(e){}
+const save=()=>{try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}};
+const cats=["All",...new Set(PRODUCTS.map(p=>p.cat))];
+const chips=()=>{$("#chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==cat}" data-c="${c}">${c}</button>`).join(" ")};
+const grid=()=>{$("#grid").innerHTML=PRODUCTS.filter(p=>cat=="All"||p.cat==cat).map(p=>`<article class="card"><div class="tile">${art(p)}</div><div><small>${p.cat}</small><h3>${p.name}</h3><small>${p.desc}</small></div><div class="row"><span class="price">${money(p.price)}</span><button class="add" data-id="${p.id}">${cart.includes(p.id)?"In cart":"Add to cart"}</button></div></article>`).join("")};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)}
+function render(){
+ $("#count").textContent=cart.length;
+ const ps=cart.map(id=>P[id]),tot=ps.reduce((a,p)=>a+p.price,0);
+ $("#items").innerHTML=ps.length?ps.map(p=>`<div class="item">${art(p,160,200)}<div><b>${p.name}</b><br><small>${money(p.price)}</small></div><button data-rm="${p.id}">Remove</button></div>`).join(""):`<p class="empty">Your cart is empty. Find something calm in the shop.</p>`;
+ const body=encodeURIComponent("Hi! I’d like to order:\n"+ps.map(p=>"- "+p.name+" ("+money(p.price)+")").join("\n")+"\n\nTotal: "+money(tot));
+ $("#foot").innerHTML=ps.length?`<div class="total"><span>Total</span><span>${money(tot)}</span></div><div class="pay">${ps.map(p=>p.link?`<a class="btn" target="_blank" rel="noopener" href="${p.link}">Pay for ${p.name}</a>`:"").join("")}${ps.some(p=>!p.link)?`<a class="btn" href="mailto:${SHOP_EMAIL}?subject=${encodeURIComponent("Order from softlight")}&body=${body}">Order by email</a>`:""}</div><p class="note">${ps.some(p=>p.link)?"Each Pay button opens a secure checkout in a new tab.":"We reply with a payment link and your files."}</p>`:"";
+ grid();
+}
+const open=v=>{$("#drawer").classList.toggle("on",v);$("#scrim").classList.toggle("on",v)};
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.dataset.c){cat=t.dataset.c;chips();grid()}
+ if(t.dataset.id){if(!cart.includes(t.dataset.id)){cart.push(t.dataset.id);save();render();toast("Added to cart")}else open(true)}
+ if(t.dataset.rm){cart=cart.filter(i=>i!=t.dataset.rm);save();render()}});
+$("#open").onclick=()=>open(true);$("#close").onclick=()=>open(false);$("#scrim").onclick=()=>open(false);
+document.addEventListener("keydown",e=>{if(e.key=="Escape")open(false)});
+$("#mail").href="mailto:"+SHOP_EMAIL;
+chips();render();
+</script>
+</body>
+</html>
